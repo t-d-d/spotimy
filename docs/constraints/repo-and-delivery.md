@@ -14,9 +14,12 @@ gate on each pull request stands in for a second reviewer.
 - One command, npm run gate, runs the whole gate, locally and in CI.
 - CI and deploys run on GitHub Actions, standard hosted runners only.
 - A pull request merges only with the gate green.
-- A green merge to main deploys. Nothing else deploys, except the same
-  run putting back the last build that passed the live check, when the
-  live check fails or the deploy fails once its stack deploy started.
+- A green merge to main deploys. The owner may also start the same run
+  by hand on main, which deploys main's newest commit again. A run
+  started on another branch deploys nothing. Nothing else deploys,
+  except the same run putting back the last build that passed the live
+  check, when the live check fails or the deploy fails once its stack
+  deploy started.
 - The tag live-ok names the last build that passed the live check.
 - CI reaches AWS through GitHub's OIDC provider and the role in
   infra/github-oidc.cfn.yml, which only a job on main can assume. Its
@@ -35,3 +38,5 @@ gate on each pull request stands in for a second reviewer.
   code on a personal machine.
 
 History: Set when the repo was made, October 2026, following askme-mcp.
+The owner may start the deploy by hand on main since 30 November 2026,
+at the owner's request (#35).

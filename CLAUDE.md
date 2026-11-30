@@ -43,7 +43,7 @@ spotimy keeps a small group's Spotify libraries in step: every album playlist be
 - Never push to main. One branch per issue.
 - Run the `pre-push` skill before every push. It ends by raising the pull request.
 - The pull request body follows the `pr-description` skill.
-- Nothing deploys except a green merge to main. Never deploy by hand.
+- Nothing deploys except a green merge to main, or the owner starting the same run by hand on main. Never start a deploy yourself unless the owner asks.
 - The owner merges. Do not merge your own pull request.
 
 ## Issues
