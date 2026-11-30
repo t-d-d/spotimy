@@ -12,8 +12,8 @@ More alarms may arrive in this session as messages while it is open. Treat each 
 
 ## What you may do
 
-1. Read what you can of the account: logs, saved queries, metrics, the stacks, the bill. Run `aws configure list-profiles` to find a profile that reaches the account. Change nothing in AWS: no deploy, no setting, no parameter, no alarm state.
-2. If you cannot read the account, say so in your issue and do not guess at the cause.
+1. Read the account: logs, saved queries, metrics, the stacks, the bill. The session's start-up lists the AWS profiles it has. Pass the one for this account, `spotimy`, on every call, since a bare `aws` uses another account, and read only this account. The profile reads no secret, no Parameter Store value and no stored data. Change nothing in AWS: no deploy, no setting, no parameter, no alarm state.
+2. If the profile refuses a call, or the session lists no such profile, say in your issue what you could not read, and do not guess at the cause.
 3. Find the cause, then:
    - If the fix needs the owner (a dashboard setting, a secret, a Spotify account, anything in AWS), file a `type: chore` issue labelled `mode: human` with the owner's steps.
    - If the fix is in the repo, file a `type: bug` issue labelled `mode: afk` and `claimed`, so governor's pickup does not start a second session on it, and end its body with your session link, so you own it. Then fix it on a branch of its own and raise the pull request, following `CLAUDE.md`.

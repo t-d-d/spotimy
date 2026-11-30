@@ -72,7 +72,7 @@ Rules for every session in this repo:
 ## GitHub from a cloud session
 
 - Read the `github-tooling` skill before any `gh` command. `gh issue` and `gh pr` fail in a cloud session.
-- A session has no cloud credentials and cannot read the repo's secrets or variables. If a task needs a value, stop and say so.
+- A session can read the AWS account, and changes nothing in it. Its start-up lists the AWS profiles it has: pass the one for this account, `spotimy`, on every call, since a bare `aws` uses another account. A session whose start-up lists none cannot read the account. The profile reads logs, metrics, alarms and how resources stand, and no secret, Parameter Store value or stored data. A session cannot read the repo's secrets or variables either. If a task needs one of those, stop and say so. Never copy an account id or an ARN from AWS's output into GitHub.
 
 ## Spotify
 
