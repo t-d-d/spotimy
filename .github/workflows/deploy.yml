@@ -137,7 +137,9 @@ jobs:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
       # The ARN names the account, and the runner prints a step's inputs, so
-      # the account id is masked before the action's step.
+      # the account id is masked before the action's step. The role's ARN in
+      # the credentials step's inputs above already shows it, so the mask
+      # keeps it out of the lines after this one only.
       - name: Read the alert topic's ARN
         id: topic
         run: |

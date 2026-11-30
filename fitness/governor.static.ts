@@ -37,6 +37,8 @@ const governorSchema = z.object({
             z.strictObject({ file: z.string().min(1) }),
           ]),
           perHour: z.number().int().positive().max(100).optional(),
+          model: z.string().optional(),
+          effort: z.string().optional(),
         }),
       ),
     })

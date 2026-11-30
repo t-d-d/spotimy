@@ -82,7 +82,27 @@ describe("fitness: each alarm also fires governor's operator hook (alerting.md)"
   });
 
   it("pins the action to a full commit, with its tag in a comment", () => {
-    expect(hookAction.exec(readRepoFile(deployPath))).not.toBeNull();
+    const steps = hookJobs.flatMap(([, job]) =>
+      (job.steps ?? []).filter((step) => hookUses(step.uses)),
+    );
+    expect(steps.length).toBeGreaterThan(0);
+    for (const step of steps)
+      expect(step.uses).toMatch(
+        /^t-d-d\/gh-governor\/\.github\/actions\/alarm-hook@[0-9a-f]{40}$/u,
+      );
+    const pinned = readRepoFile(deployPath).match(
+      new RegExp(hookAction.source, "gmu"),
+    );
+    expect(pinned ?? []).toHaveLength(steps.length);
+  });
+
+  it("names the topic serverless.yml makes", () => {
+    const topic = serverless().resources.Resources.AlertTopic;
+    const name = String(topic?.Properties?.TopicName);
+    expect(name).toBe("spotimy-alerts");
+    const [, job] = hookJobs[0] ?? ["", undefined];
+    const run = job?.steps?.find((step) => step.id === "topic")?.run ?? "";
+    expect(run).toContain(`:$account:${name}"`);
   });
 
   it("passes the two parameter names and no secret", () => {

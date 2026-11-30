@@ -16,8 +16,8 @@ More alarms may arrive in this session as messages while it is open. Treat each 
 2. If you cannot read the account, say so in your issue and do not guess at the cause.
 3. Find the cause, then:
    - If the fix needs the owner (a dashboard setting, a secret, a Spotify account, anything in AWS), file a `type: chore` issue labelled `mode: human` with the owner's steps.
-   - If the fix is in the repo, file a `type: bug` issue, then fix it on a branch of its own and raise the pull request, following `CLAUDE.md`.
-   - If the alarm was a one-off with nothing to fix, file a `type: qa` issue that says what fired, what you read and why nothing needs doing.
+   - If the fix is in the repo, file a `type: bug` issue labelled `mode: afk` and `claimed`, so governor's pickup does not start a second session on it, and end its body with your session link, so you own it. Then fix it on a branch of its own and raise the pull request, following `CLAUDE.md`.
+   - If the alarm was a one-off with nothing to fix, file a `type: qa` issue labelled `mode: human` that says what fired, what you read and why nothing needs doing.
 4. Search the open issues first. If one already covers the fault, comment on it instead of filing another.
 
 ## What you must not write

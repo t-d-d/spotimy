@@ -1,5 +1,5 @@
 # Alerting
-Relevance: Alarms, metric filters, the alert topic, or a new function: serverless.yml
+Relevance: Alarms, metric filters, the alert topic, governor's alarm hook, or a new function: serverless.yml, .github/workflows/deploy.yml, .github/hooks/operator.md
 Decision: Three alarms on one topic, each emailing the owner and firing governor's operator hook: error lines, function failures and spend.
 
 Why: Nobody watches the logs. An error line means someone should look
