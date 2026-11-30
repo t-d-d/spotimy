@@ -49,3 +49,19 @@ To check that an alarm reaches you, run this in CloudShell in `us-east-1`:
 aws cloudwatch set-alarm-state --alarm-name spotimy-error-lines \
   --state-value ALARM --state-reason "Checking the alert email arrives"
 ```
+
+## 6. Governor's alarm hook (optional)
+
+Each alarm can also fire governor's `operator` hook, which starts a session that reads the logs and files what it finds. Without it the alarms still email you, and the deploy's `alarm-hook` job applies nothing and passes.
+
+After the pull request that lists the hook in `.github/governor.json` has merged, mint its key once, from a checkout of `t-d-d/gh-governor`:
+
+```
+node scripts/hook-key.mjs --repo t-d-d/spotimy --hook operator \
+  --parameter-store /spotimy/governor \
+  --profile <governor's AWS profile> \
+  --target-profile <spotimy's AWS profile> --target-region us-east-1 \
+  --target-account <spotimy's account id>
+```
+
+It writes two parameters in spotimy's account: `/spotimy/governor/hook-key`, a SecureString holding the key, and `/spotimy/governor/hook-url`, a String holding the hook's URL. Neither value appears on screen, and neither is a GitHub secret. The next deploy applies the hook's stack. Running the command again rotates the key, and the function picks the new key up at the next alarm, with no deploy. The whole procedure is in `docs/hooks.md` in `t-d-d/gh-governor`.

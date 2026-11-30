@@ -6,5 +6,13 @@
   "prMessages": {},
   "subscribeMessages": {},
   "signOff": {},
-  "sessionRules": {}
+  "sessionRules": {},
+  "hooks": {
+    "sessions": {
+      "operator": {
+        "keyVersion": 1,
+        "prompt": { "file": ".github/hooks/operator.md" }
+      }
+    }
+  }
 }
