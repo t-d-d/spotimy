@@ -1,8 +1,14 @@
 name: deploy
 
+# A merge to main deploys. The owner can also start the same run by hand,
+# from the Actions tab or with gh workflow run, to deploy main's newest
+# commit again: after writing a Parameter Store value a function reads, say.
+# A run started on any other branch runs the gate and deploys nothing (the
+# deploy job's condition, and repo-and-delivery.md).
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,6 +23,9 @@ jobs:
 
   deploy:
     needs: gate
+    # Only main deploys. A run started by hand on another branch stops
+    # here, and every later job waits on this one, so none of them runs.
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     # No GitHub environment: the role trusts only the subject for main, and a
     # job that names an environment is given a different one.

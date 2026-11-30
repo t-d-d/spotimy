@@ -35,7 +35,7 @@ The accounts and settings spotimy needs before its first deploy. They are made o
 
 ## 4. The first deploy
 
-In the Actions tab, re-run the failed deploy run on main. The run's summary gives the page's address and the redirect URI to use.
+Start the deploy by hand on main, from the Actions tab or with `gh workflow run deploy.yml --ref main`. The run's summary gives the page's address and the redirect URI to use.
 
 ## 5. Finishing
 
