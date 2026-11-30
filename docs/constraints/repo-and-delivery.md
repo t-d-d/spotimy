@@ -17,6 +17,9 @@ gate on each pull request stands in for a second reviewer.
 - A green merge to main deploys. Nothing else deploys, except the same
   run putting back the last build that passed the live check, when the
   live check fails or the deploy fails once its stack deploy started.
+- The deploy run also applies the alarm hook's stack, through
+  governor's action, in a job that needs a green deploy. Its failure
+  rolls nothing back, and the rollback does not call it.
 - The tag live-ok names the last build that passed the live check.
 - CI reaches AWS through GitHub's OIDC provider and the role in
   infra/github-oidc.cfn.yml, which only a job on main can assume. Its
@@ -35,3 +38,4 @@ gate on each pull request stands in for a second reviewer.
   code on a personal machine.
 
 History: Set when the repo was made, October 2026, following askme-mcp.
+The alarm hook's stack added to the deploy in November 2026, [#31](https://github.com/t-d-d/spotimy/issues/31).

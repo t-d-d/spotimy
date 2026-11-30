@@ -119,6 +119,42 @@ jobs:
           echo "The page is live at $url" >> "$GITHUB_STEP_SUMMARY"
           echo "Spotify's redirect URI for it is $url/api/callback" >> "$GITHUB_STEP_SUMMARY"
 
+  # Each alarm on spotimy-alerts also fires governor's operator hook, through
+  # a stack governor's action applies (alerting.md). It reads the hook's URL
+  # and key from Parameter Store at run time, so neither passes through
+  # GitHub. With either parameter missing it applies nothing and passes. A
+  # failure here turns the run red but rolls nothing back: find-live-ok reads
+  # only the deploy and live jobs, and the rollback does not call the action.
+  alarm-hook:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # The ARN names the account, and the runner prints a step's inputs, so
+      # the account id is masked before the action's step. The role's ARN in
+      # the credentials step's inputs above already shows it, so the mask
+      # keeps it out of the lines after this one only.
+      - name: Read the alert topic's ARN
+        id: topic
+        run: |
+          account=$(aws sts get-caller-identity --query Account --output text)
+          echo "::add-mask::$account"
+          arn="arn:aws:sns:$AWS_REGION:$account:spotimy-alerts"
+          aws sns get-topic-attributes --topic-arn "$arn" > /dev/null
+          echo "arn=$arn" >> "$GITHUB_OUTPUT"
+      - uses: t-d-d/gh-governor/.github/actions/alarm-hook@e87f55cd75df9191c6953e5346c7b66fa2830470 # v1.2.0
+        with:
+          topic-arn: ${{ steps.topic.outputs.arn }}
+          hook-url-parameter: /spotimy/governor/hook-url
+          hook-key-parameter: /spotimy/governor/hook-key
+          label: spotimy
+
   live:
     needs: deploy
     runs-on: ubuntu-24.04

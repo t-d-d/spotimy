@@ -26,6 +26,23 @@ const governorSchema = z.object({
   subscribeMessages: section,
   signOff: section,
   sessionRules: section,
+  hooks: section
+    .extend({
+      sessions: z.record(
+        z.string().regex(/^[a-z0-9-]{1,64}$/u),
+        z.strictObject({
+          keyVersion: z.number().int().positive().max(999_999_999),
+          prompt: z.union([
+            z.string().min(1),
+            z.strictObject({ file: z.string().min(1) }),
+          ]),
+          perHour: z.number().int().positive().max(100).optional(),
+          model: z.string().optional(),
+          effort: z.string().optional(),
+        }),
+      ),
+    })
+    .optional(),
 });
 
 const config = () => governorSchema.parse(JSON.parse(readRepoFile(configPath)));
@@ -75,6 +92,17 @@ describe("fitness: governor serves the repo from its config file (repo-and-deliv
       "sessionRules",
     ] as const)
       expect(sections[name].enabled, name).not.toBe(false);
+  });
+
+  it("lists the operator hook, whose prompt file exists and runs the config check", () => {
+    const operator = config().hooks?.sessions.operator;
+    expect(operator).toBeDefined();
+    const prompt = operator?.prompt;
+    const file = typeof prompt === "object" ? prompt.file : undefined;
+    expect(file).toBe(".github/hooks/operator.md");
+    expect(existsSync(join(root, file ?? ""))).toBe(true);
+    const { on } = readYaml(configCheckPath, configCheckSchema);
+    expect(on.pull_request.paths).toContain(file);
   });
 
   it("checks the file with governor's own reader, at the commit its schema names", () => {

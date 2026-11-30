@@ -19,6 +19,9 @@ short-lived credentials.
   person asks. A run that will not finish inside the function's time
   limit saves its progress and invokes the worker again to carry on.
 - DynamoDB is on demand. Every resource scales to zero.
+- Governor's alarm hook runs as a function of governor's, in the
+  `alarm-hook` stack its action applies, subscribed to the alert topic.
+  It has no fixed cost.
 - Secrets live in Parameter Store as SecureStrings and are read at run
   time, never put in the deployment definition or a function's settings.
 
@@ -32,3 +35,4 @@ short-lived credentials.
 - Add a second hosting or database provider.
 
 History: Set when the repo was made, October 2026, following askme-mcp.
+The alarm hook's stack added in November 2026, [#31](https://github.com/t-d-d/spotimy/issues/31).

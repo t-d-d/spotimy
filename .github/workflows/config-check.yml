@@ -24,6 +24,7 @@ on:
       - .github/ISSUE_TEMPLATE.md
       - docs/ISSUE_TEMPLATE.md
       - CLAUDE.md
+      - .github/hooks/operator.md
 
 permissions:
   contents: read
