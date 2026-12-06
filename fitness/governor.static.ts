@@ -16,7 +16,7 @@ const oldConfigPath = ".github/dispatch.json";
 const section = z.object({ enabled: z.boolean().optional() });
 const governorSchema = z.object({
   $schema: z.string(),
-  environment: z.string(),
+  runsOn: z.object({ environment: z.string() }),
   pickup: section.extend({
     ready: z.array(z.string()),
     claim: z.string(),
@@ -75,8 +75,8 @@ describe("fitness: governor serves the repo from its config file (repo-and-deliv
   });
 
   it("starts sessions in the infra environment, on the labels CLAUDE.md names", () => {
-    const { environment, pickup } = config();
-    expect(environment).toBe("infra");
+    const { runsOn, pickup } = config();
+    expect(runsOn.environment).toBe("infra");
     expect(pickup.ready).toEqual(["mode: afk"]);
     expect(pickup.claim).toBe("claimed");
   });
